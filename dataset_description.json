@@ -1,1 +1,132 @@
-.git/annex/objects/X8/vw/MD5E-s7527--185995bb303073d867716ef5a023f79f.json/MD5E-s7527--185995bb303073d867716ef5a023f79f.json
+{
+  "Name": "TaskScape-WM surface BOLD: fsLR 32k surface-only CIFTI (unsmoothed and desc-sm4 = 4 mm FWHM surface smoothing)",
+  "GeneratedBy": [
+    {
+      "Name": "Connectome Workbench wb_command -cifti-resample",
+      "Version": "2.0.1 (module connectomeworkbench/2.0.1 for smoothing; resampling module version not recorded in script)",
+      "Description": "{\"tool\": \"wb_command -cifti-resample\", \"input\": \"fMRIPrep 20.2.6 *_space-fsLR_den-91k_bold.dtseries.nii (COLUMN)\", \"template\": \"Glasser_LR_Dense64k.dlabel.nii (COLUMN; defines the 64,984-grayordinate fsLR 32k surface-only space)\", \"surface_method\": \"ADAP_BARY_AREA\", \"volume_method\": \"CUBIC\", \"script\": \"scripts/cifti_resample.sh (legacy repo, tag pre-migration-2026-10)\"}"
+    },
+    {
+      "Name": "Connectome Workbench wb_command -cifti-smoothing",
+      "Version": "2.0.1",
+      "Description": "{\"tool\": \"wb_command -cifti-smoothing (connectomeworkbench/2.0.1)\", \"surface_sigma_mm\": 1.6986, \"surface_fwhm_mm\": 4.0, \"volume_sigma_mm\": 0, \"direction\": \"COLUMN\", \"surfaces\": \"tpl-fsLR_hemi-{L,R}_den-32k_midthickness.surf.gii (shipped under atlas/midthickness)\", \"script\": \"scripts/smooth_glasser_sm4.sh (legacy repo, tag pre-migration-2026-10)\"}"
+    }
+  ],
+  "SurfaceSpace": {
+    "space": "fsLR",
+    "density": "32k",
+    "vertices_per_hemisphere": {
+      "CIFTI_STRUCTURE_CORTEX_LEFT": 32492,
+      "CIFTI_STRUCTURE_CORTEX_RIGHT": 32492
+    },
+    "grayordinates": 64984,
+    "volume_structures": 0,
+    "axis0": "SeriesAxis (time), RepetitionTime 1.49 s, start 0 s",
+    "axis1": "BrainModelAxis (CORTEX_LEFT then CORTEX_RIGHT; surface vertices only, no subcortical volume models)",
+    "resampling": {
+      "tool": "wb_command -cifti-resample",
+      "input": "fMRIPrep 20.2.6 *_space-fsLR_den-91k_bold.dtseries.nii (COLUMN)",
+      "template": "Glasser_LR_Dense64k.dlabel.nii (COLUMN; defines the 64,984-grayordinate fsLR 32k surface-only space)",
+      "surface_method": "ADAP_BARY_AREA",
+      "volume_method": "CUBIC",
+      "script": "scripts/cifti_resample.sh (legacy repo, tag pre-migration-2026-10)"
+    },
+    "smoothing": {
+      "tool": "wb_command -cifti-smoothing (connectomeworkbench/2.0.1)",
+      "surface_sigma_mm": 1.6986,
+      "surface_fwhm_mm": 4.0,
+      "volume_sigma_mm": 0,
+      "direction": "COLUMN",
+      "surfaces": "tpl-fsLR_hemi-{L,R}_den-32k_midthickness.surf.gii (shipped under atlas/midthickness)",
+      "script": "scripts/smooth_glasser_sm4.sh (legacy repo, tag pre-migration-2026-10)"
+    },
+    "legacy_filenames": "*_space-Glasser64k_bold.dtseries.nii (unsmoothed), *_space-Glasser64k_bold_sm4.dtseries.nii (smoothed)"
+  },
+  "AtlasFiles": "atlas/ (Glasser_LR_Dense64k.dlabel.nii, valid-vertex masks, parcel-network assignments, fsLR 32k midthickness surfaces)",
+  "BIDSVersion": "1.11.1",
+  "DatasetType": "derivative",
+  "SourceDatasets": [
+    {
+      "URL": "../../",
+      "Description": "TaskScape-WM raw"
+    }
+  ],
+  "TaskScapeWMProvenance": {
+    "builder": "TaskScape-WM-migration/scripts/build_taskscape_wm.py",
+    "builder_commit": "7a19cca0deb7",
+    "builder_tree_dirty": false,
+    "legacy_snapshot_tags": {
+      "pre-migration-2026-10": "d7b266d (fmri_dataset_project, branch spatial_smoothed)",
+      "pre-migration-2026-10-ncregen": "4fa4121 (fmri_dataset_project, branch noise-ceiling-regen)"
+    },
+    "inventory": "reports/inventory_2026-10-04/run_inventory.tsv",
+    "transfer_mode": "hardlink + explicit absolute symlinks for non-hardlinkable raw/fMRIPrep git-annex payloads",
+    "build_date": "2026-10-08",
+    "anatomical_inputs": {
+      "status": "external dependency; not present locally; NOT reproduced by this package",
+      "fmriprep_version": "20.2.6",
+      "fmriprep_invocation_flags": "--anat-derivatives sourcedata/smriprep --fs-subjects-dir sourcedata/smriprep/sourcedata/freesurfer --output-spaces MNI152NLin2009cAsym T1w:res-iso2mm --cifti-output 91k --use-syn-sdc --ignore slicetiming --output-layout bids (per-session jobs; see derivatives/fmriprep/code/*.sh)",
+      "required_inputs": [
+        {
+          "dataset": "cneuromod.anat.smriprep",
+          "datalad_id": "f3ef9683-0a58-4d2b-b4eb-d33d8fc3fd2b",
+          "submodule_commit": "b733038c298ee0e905ba6095ea29518ffae3a271",
+          "url": "ria+file:///data/neuromod/ria-sequoia#~cneuromod.anat.smriprep",
+          "files": [
+            "sub-XX/anat/* (sMRIPrep anatomical derivatives: desc-preproc_T1w, brain mask, dseg/probseg, surfaces, T1w->MNI xfm)",
+            "sourcedata/freesurfer/sub-XX/ (FreeSurfer recon-all subject directory)",
+            "sourcedata/freesurfer/fsaverage/"
+          ]
+        },
+        {
+          "dataset": "templateflow",
+          "datalad_id": "c79c47b6-d0fb-11e8-aa11-64006a8a730f",
+          "submodule_commit": "b3e85b4f525db498fc40e915da31b032857ef75a",
+          "url": "ria+file:///data/neuromod/ria-sequoia#~templateflow",
+          "files": [
+            "tpl-MNI152NLin2009cAsym/",
+            "tpl-OASIS30ANTs/",
+            "tpl-fsLR/",
+            "tpl-fsaverage/",
+            "tpl-MNI152NLin6Asym/"
+          ]
+        },
+        {
+          "dataset": "repronim/containers",
+          "datalad_id": "b02e63c2-62c1-11e9-82b0-52540040489c",
+          "submodule_commit": "81b134ae1370a5c73b15cb23244e656b02fc3a73",
+          "files": [
+            "bids-fmriprep container image used by `datalad containers-run -n bids-fmriprep`"
+          ]
+        }
+      ],
+      "local_evidence": "cneuromod.multfs.fmriprep/.gitmodules, `git submodule status`, code/fmriprep_study-*_sub-XX_ses-YYY.sh"
+    },
+    "external_storage": {
+      "status": "LOCAL WORKING DATASET: raw imaging and fMRIPrep payloads (NIfTI/GIfTI/CIFTI/etc.) are absolute symlinks into the CNeuroMod RIA store; this tree is not self-contained, is not a backup and is not a release",
+      "store_prefixes": [
+        "/lustre09/project/6003287/ria-rorqual/"
+      ],
+      "dependency": "readable only while the RIA store at these paths exists and remains group-readable (owner bpinsard, group rrg-pbellec, mode 640 at build time); objects are content-addressed MD5E keys",
+      "why_not_hardlinked": "os.link -> EPERM (pilot job 22627704, 2026-10-06): kernel protected_hardlinks refuses links to files the builder user neither owns nor can write",
+      "upstream_datasets": {
+        "raw": {
+          "name": "cneuromod.multfs.raw",
+          "path": "/project/def-pbellec/xuan/cneuromod.multfs.fmriprep/sourcedata/cneuromod.multfs.raw",
+          "revision": "0500b876c858485bb2d2f74ee6197ff60d6a9a81",
+          "datalad_id": "d8e66b52-8112-4ddb-8bdc-38cc7fa8f6de",
+          "annex_dir": "/lustre09/project/6003287/ria-rorqual/d8e/66b52-8112-4ddb-8bdc-38cc7fa8f6de/annex"
+        },
+        "fmriprep": {
+          "name": "cneuromod.multfs.fmriprep",
+          "path": "/project/def-pbellec/xuan/cneuromod.multfs.fmriprep",
+          "revision": "95ac24ecddd7907c447c20d3b0a6559d6b394efa",
+          "datalad_id": "304ac9d7-afb0-4495-8372-86ed052bb6f2",
+          "annex_dir": "/lustre09/project/6003287/ria-rorqual/304/ac9d7-afb0-4495-8372-86ed052bb6f2/annex"
+        }
+      },
+      "per_file_record": "migration workspace reports/<build>/symlinks.tsv (dataset path, resolved target, annex key, size, revision, verification)",
+      "release_gate": "a distribution export must dereference every symlink (capacity-budgeted copy of actual content) and verify that no symlink in the export points to a cluster-only path"
+    }
+  }
+}
