@@ -1,1 +1,44 @@
-../../../.git/annex/objects/9x/F5/MD5E-s2343--52208e75a3d2b8802e4600247c792f86.json/MD5E-s2343--52208e75a3d2b8802e4600247c792f86.json
+{
+  "TaskName": "interdms",
+  "RepetitionTime": 1.49,
+  "SliceTimingCorrected": false,
+  "SpatialReference": {
+    "CIFTI_STRUCTURE_CORTEX_LEFT": "bids::derivatives/taskscape-surface/atlas/midthickness/tpl-fsLR_hemi-L_den-32k_midthickness.surf.gii",
+    "CIFTI_STRUCTURE_CORTEX_RIGHT": "bids::derivatives/taskscape-surface/atlas/midthickness/tpl-fsLR_hemi-R_den-32k_midthickness.surf.gii"
+  },
+  "Density": "32k",
+  "Space": "fsLR (surface only; fMRIPrep input was HCP grayordinates 91k = fsLR 32k surfaces + MNI152NLin6Asym volume; volume structures were dropped by resampling onto the surface-only template)",
+  "GrayordinatesPerHemisphere": {
+    "CIFTI_STRUCTURE_CORTEX_LEFT": 32492,
+    "CIFTI_STRUCTURE_CORTEX_RIGHT": 32492
+  },
+  "Grayordinates": 64984,
+  "VolumeStructures": 0,
+  "Axes": {
+    "0": "SeriesAxis (time), RepetitionTime 1.49 s, start 0 s",
+    "1": "BrainModelAxis (CORTEX_LEFT then CORTEX_RIGHT; surface vertices only, no subcortical volume models)"
+  },
+  "Sources": [
+    "bids:fmriprep:sub-02/ses-012/func/sub-02_ses-012_task-interdms_run-03_space-fsLR_den-91k_bold.dtseries.nii",
+    "bids::derivatives/taskscape-surface/sub-02/ses-012/func/sub-02_ses-012_task-interdms_run-03_space-fsLR_den-32k_bold.dtseries.nii"
+  ],
+  "Resampling": {
+    "tool": "wb_command -cifti-resample",
+    "input": "fMRIPrep 20.2.6 *_space-fsLR_den-91k_bold.dtseries.nii (COLUMN)",
+    "template": "Glasser_LR_Dense64k.dlabel.nii (COLUMN; defines the 64,984-grayordinate fsLR 32k surface-only space)",
+    "surface_method": "ADAP_BARY_AREA",
+    "volume_method": "CUBIC",
+    "script": "scripts/cifti_resample.sh (legacy repo, tag pre-migration-2026-10)"
+  },
+  "LegacyFilename": "sub-02_ses-012_task-interdms_run-3_space-Glasser64k_bold_sm4.dtseries.nii",
+  "Description": "fMRIPrep fsLR 91k CIFTI resampled to the 64,984-grayordinate fsLR 32k surface-only space defined by Glasser_LR_Dense64k.dlabel.nii; then surface-smoothed 4 mm FWHM",
+  "Smoothing": {
+    "tool": "wb_command -cifti-smoothing (connectomeworkbench/2.0.1)",
+    "surface_sigma_mm": 1.6986,
+    "surface_fwhm_mm": 4.0,
+    "volume_sigma_mm": 0,
+    "direction": "COLUMN",
+    "surfaces": "tpl-fsLR_hemi-{L,R}_den-32k_midthickness.surf.gii (shipped under atlas/midthickness)",
+    "script": "scripts/smooth_glasser_sm4.sh (legacy repo, tag pre-migration-2026-10)"
+  }
+}

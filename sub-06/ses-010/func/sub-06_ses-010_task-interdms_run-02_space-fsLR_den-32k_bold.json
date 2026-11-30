@@ -1,1 +1,34 @@
-../../../.git/annex/objects/mZ/Wk/MD5E-s1773--7ac8ef77263b176df59283bbd1e64d73.json/MD5E-s1773--7ac8ef77263b176df59283bbd1e64d73.json
+{
+  "TaskName": "interdms",
+  "RepetitionTime": 1.49,
+  "SliceTimingCorrected": false,
+  "SpatialReference": {
+    "CIFTI_STRUCTURE_CORTEX_LEFT": "bids::derivatives/taskscape-surface/atlas/midthickness/tpl-fsLR_hemi-L_den-32k_midthickness.surf.gii",
+    "CIFTI_STRUCTURE_CORTEX_RIGHT": "bids::derivatives/taskscape-surface/atlas/midthickness/tpl-fsLR_hemi-R_den-32k_midthickness.surf.gii"
+  },
+  "Density": "32k",
+  "Space": "fsLR (surface only; fMRIPrep input was HCP grayordinates 91k = fsLR 32k surfaces + MNI152NLin6Asym volume; volume structures were dropped by resampling onto the surface-only template)",
+  "GrayordinatesPerHemisphere": {
+    "CIFTI_STRUCTURE_CORTEX_LEFT": 32492,
+    "CIFTI_STRUCTURE_CORTEX_RIGHT": 32492
+  },
+  "Grayordinates": 64984,
+  "VolumeStructures": 0,
+  "Axes": {
+    "0": "SeriesAxis (time), RepetitionTime 1.49 s, start 0 s",
+    "1": "BrainModelAxis (CORTEX_LEFT then CORTEX_RIGHT; surface vertices only, no subcortical volume models)"
+  },
+  "Sources": [
+    "bids:fmriprep:sub-06/ses-010/func/sub-06_ses-010_task-interdms_run-02_space-fsLR_den-91k_bold.dtseries.nii"
+  ],
+  "Resampling": {
+    "tool": "wb_command -cifti-resample",
+    "input": "fMRIPrep 20.2.6 *_space-fsLR_den-91k_bold.dtseries.nii (COLUMN)",
+    "template": "Glasser_LR_Dense64k.dlabel.nii (COLUMN; defines the 64,984-grayordinate fsLR 32k surface-only space)",
+    "surface_method": "ADAP_BARY_AREA",
+    "volume_method": "CUBIC",
+    "script": "scripts/cifti_resample.sh (legacy repo, tag pre-migration-2026-10)"
+  },
+  "LegacyFilename": "sub-06_ses-010_task-interdms_run-2_space-Glasser64k_bold.dtseries.nii",
+  "Description": "fMRIPrep fsLR 91k CIFTI resampled to the 64,984-grayordinate fsLR 32k surface-only space defined by Glasser_LR_Dense64k.dlabel.nii"
+}
